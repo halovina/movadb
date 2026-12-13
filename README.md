@@ -47,5 +47,5 @@
 
 ### 📦 Installation (macOS)
 1. Download the `.pkg` installer matching your Mac architecture:
-   - **Intel Mac:** `MovaDB_2.0.1_x64_Installer.pkg`
+   - **Intel Mac:** `MovaDB_2.0.1_x64_Installer.pkg` -> https://github.com/halovina/movadb/releases/download/v2.0.1/MovaDB_2.0.1_x64_Installer.pkg
 2. Run the installer to install **MovaDB** into `/Applications/MovaDB.app`.
