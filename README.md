@@ -1,48 +1,53 @@
-## 🚀 MovaDB v2.1.0 (Community Edition)
+## MovaDB v2.2.0 — Community Edition
 
-**MovaDB** is a fast, lightweight desktop database workbench built with **Rust + Tauri v2**, uniting **SQL Studio**, **Redis Insight Studio**, **Cross-Engine Migrator**, and **Kaca AI Agent** in a single native application.
-
-**v2.1.0** upgrades the built-in AI database engine to **KacaSQL v2.0.0**, bringing native **SSH Bastion**, **declarative TLS**, **SQLite read-only support**, **1-Click MCP Connect** for external AI clients, and major performance & efficiency upgrades to **Kaca AI Agent**.
-
-> **Platform Note:** This release provides the **macOS (`x64`)** installer (`MovaDB_2.1.0_x64_Installer.pkg`), which runs natively on Intel Macs and is also compatible with Apple Silicon Macs via **Rosetta 2**.
-
----
-
-### ✨ What's New in v2.1.0 (Community Edition)
-
-#### 1. KacaSQL v2.0.0 Integration (SSH Bastion, TLS & SQLite)
-- **Native SSH Bastion Forwarding:** Kaca AI and exported MCP configs now connect directly through SSH bastions (password & OpenSSH private keys, including passphrase-encrypted keys) without manual `ssh -L` terminals or plaintext secrets in YAML.
-- **Declarative TLS Support:** Automatic TLS configuration (`disable`, `prefer`, `require`) for PostgreSQL and MySQL connections.
-- **SQLite Read-Only Support:** Ask Kaca and MCP export now work with local SQLite databases in strict read-only mode (`mode=ro`).
-- **Expanded MCP Toolsets (`core` + `analytics`):** Includes KacaSQL v2.0 tools such as `check_connections`, `sample_rows`, `profile_table`, and `check_freshness`, plus compact JSON responses and default credential table protection.
-
-#### 2. 1-Click MCP Connect (`movadb-kacasql`)
-- Connect or disconnect your active read-only MovaDB database binding directly to **Claude Desktop**, **Gemini CLI**, and **Antigravity IDE** in one click.
-- Includes live connection status detection (`Connected` / `Update Available` / `Not Connected`), atomic config writes, and automatic rotated backups.
-
-#### 3. Faster & Smarter Kaca AI Agent (v2 Engine)
-- **DBA Mode + Gemini BYOK + Local Memory (Free in Community):** Upgraded with smart Intent Routing, Schema Caching, Tool Output Compression, Session Compaction, Verified SQL Recipes, and SQL Dialect Guardrails for faster responses and lower token usage.
-- **Automatic Re-Binding:** Switching databases, schemas, TLS modes, or SSH tunnel credentials cleanly re-binds Kaca without stale context.
-
-#### 4. SQL Studio, Schema Diff & Reliability Improvements
-- Improved **Schema Diff** accuracy and synchronization stability across PostgreSQL and MySQL.
-- Refined SQL Editor insertion, autocomplete, and connection management reliability.
-- **Safer macOS Upgrades:** The `.pkg` installer cleanly replaces `/Applications/MovaDB.app` and clears ephemeral runtime files while preserving your saved connections, encrypted vault, settings, and Kaca memory.
-
----
-
-### 💎 Included in Community Edition (Free Forever)
-- **SQL Studio (PostgreSQL, MySQL / MariaDB & SQLite):** Multi-tab CodeMirror 6 SQL editor, schema navigator, inline CRUD, visual DDL & table designer, ERD viewer, Explain Plan viewer, Schema Diff, SQL Dump Backup & Restore, and basic Observability (Metrics, Sessions, Locks).
-- **Redis Insight Studio (Redis, Valkey, Dragonfly & KeyDB):** Key browser, CLI workbench, live Pub/Sub, Monitor stream, RediSearch & RedisJSON inspector, and bundle export/import.
-- **Cross-Engine Migrator:** Bidirectional `MySQL ⇄ PostgreSQL ⇄ SQLite` and `Redis ⇄ Valkey ⇄ Dragonfly ⇄ KeyDB` migration with async Rust streaming and row-count verification.
-- **Kaca AI Agent (Community):** DBA persona, local persistent memory, Gemini BYOK, and 1-Click MCP Connect for your `Personal` workspace.
-- **Security & Connectivity:** SSH Tunneling, SSL/TLS, and local AES-256-GCM encrypted vault.
-
-> **Looking for Pro or Enterprise?** Production Safety Guard, Zero-Downtime DDL Linter, Multi-Persona & Local LLM (Ollama / OpenAI-Compatible), PostgreSQL Lock/Index Hunter & RLS Simulator, Redis Memory Analyzer, Multi-Workspace Isolation, Team Git Sync, PII Masking Firewall, and Tamper-Evident Audit Logs are built right into MovaDB and can be unlocked via offline license activation.
+MovaDB v2.2.0 focuses on making your daily **SQL Studio** workflow faster, smoother, and more ergonomic — bringing interactive result analytics, reusable parameterized queries, spreadsheet-grade inline editing, two-way Foreign Key exploration, and focused ERD navigation to all Community users.
 
 ---
 
 ### 📦 Installation (macOS)
-1. Download the installer:
-   - **macOS (`x64` / Intel & Apple Silicon via Rosetta 2):** `MovaDB_2.1.0_x64_Installer.pkg` -> https://github.com/halovina/movadb/releases/download/v2.1.0/MovaDB_2.1.0_x64_Installer.pkg
-2. Run the installer to install or upgrade **MovaDB** in `/Applications/MovaDB.app`.
+
+Download the installer:
+- **macOS (x64 / Intel & Apple Silicon via Rosetta 2):** `MovaDB_2.2.0_x64_Installer.pkg` https://github.com/halovina/movadb/releases/download/v2.2.0/MovaDB_2.2.0_x64_Installer.pkg
+
+Run the installer to install or upgrade MovaDB in `/Applications/MovaDB.app`.
+
+---
+
+### ✨ What's New in Community Edition
+
+#### 1. Result Grid Power-Ups
+- **Instant Selection Stats**: Select multiple cells or columns in the SQL result grid to instantly view live summary statistics (`Count`, `Sum`, `Avg`, `Min`, `Max`) directly in the result footer.
+- **Result Snapshot & Diff View**: Pin any query result as a baseline snapshot and compare subsequent runs side-by-side to validate query refactors or data changes.
+- **Lightweight Quick Chart (SVG)**: Visualize query results directly inside the result pane with fast, zero-bloat SVG charts.
+
+#### 2. Query Parameters Bar & Cursor-Aware Snippets
+- **Interactive Parameters Bar**: Automatically detects `:param` and `{{param}}` placeholders (safely ignoring string literals, SQL comments, and PostgreSQL `::type` casts) with remembered last-used values.
+- **Cursor-Aware Snippet Insertion**: Inserting saved bookmarks or SQL snippets now inserts cleanly at the current cursor position instead of overwriting the entire editor, plus custom snippet autocomplete.
+
+#### 3. Table Browser — Staged Edits Polish
+- **Inline Diff Tooltip (`old → new`)**: Hover over any staged cell to preview the original vs. modified value with a one-click **Revert Cell** action.
+- **Granular Row Revert**: Revert staged updates, deletions, or draft inserts per individual row without discarding your other pending edits.
+- **Spreadsheet Bulk Paste (`Cmd+V` / `Ctrl+V`)**: Paste multi-cell TSV/CSV ranges directly from Excel or Google Sheets into the Table Browser as staged edits.
+
+#### 4. Two-Way Foreign Key Navigation
+- **FK Quick Peek Drawer**: `Alt+Click` (or click the peek icon) on a foreign key cell to inspect the referenced record in a slide-over drawer without losing your current tab context.
+- **Reverse Foreign Keys (*Referenced By*)**: Discover which tables reference the current row/table directly from the inspector.
+
+#### 5. Visual ERD — Focus Mode & SVG Export
+- **Subgraph Focus Mode (`All | 1 Hop | 2 Hops`)**: Isolate directly related tables on large schemas (50–100+ tables) — auto-layout, Mermaid output, and exports all follow the active focus.
+- **Fit-to-Screen & Vector Export**: Added one-click **Fit-to-Screen** viewport reset and crisp **Export SVG** alongside PNG/JPG/PDF.
+
+---
+
+### ⚡ Architecture & Performance Improvements
+- **Modular SQL Studio Refactor**: Refactored core Studio views (`SqlQueryTabView`, `TableTabView`, `ErdTabView`, `StudioWorkspace`, `NewViewTabView`, `NewForeignTableTabView`) into smaller, memory-efficient submodules for snappier tab switching and grid interactions.
+- **Native Runtime & Packaging Improvements**: Upgraded bundled runtime infrastructure to native compiled binaries (Rust & Go) with cleaner macOS `.pkg` and Windows `.msi` / `.exe` / `.msix` packaging.
+
+---
+
+### ✅ Included in Community Edition (Free Forever)
+- **SQL Studio**: PostgreSQL, MySQL/MariaDB, and SQLite browser, visual filter, staged inline edits, ERD viewer, query bookmarks, result diff & charts.
+- **Redis Insight**: Key browser, TTL manager, value editors (String, Hash, List, Set, ZSet, Stream, JSON), and CLI console.
+- **Cross-Engine Migrator**: Bidirectional MySQL ⇄ PostgreSQL and Redis ⇄ Valkey ⇄ Dragonfly migrations.
+
+> Looking for **Kaca AI Agent**, **Production Safety Guard**, **DDL Linter**, **PostgreSQL Lock/Index Hunter**, **RLS Simulator**, **Redis Memory Analyzer**, or **Team / Enterprise** governance? Upgrade anytime in-app via **License Settings**.
