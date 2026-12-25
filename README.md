@@ -1,53 +1,143 @@
-## MovaDB v2.2.0 — Community Edition
+# MovaDB — Community Edition
 
-MovaDB v2.2.0 focuses on making your daily **SQL Studio** workflow faster, smoother, and more ergonomic — bringing interactive result analytics, reusable parameterized queries, spreadsheet-grade inline editing, two-way Foreign Key exploration, and focused ERD navigation to all Community users.
+**All-in-One SQL Studio, DuckDB Analytics, Redis Insight, Cross-Engine Migrator & Kaca AI Agent.**
 
----
+[![Latest Release](https://img.shields.io/github/v/release/halovina/movadb?label=release&color=f97316)](https://github.com/halovina/movadb/releases/tag/v2.3.0)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![Website](https://img.shields.io/badge/website-halovina.com-09090b)](https://halovina.com/products/movadb/)
+[![Docs](https://img.shields.io/badge/docs-installation%20guide-2563eb)](https://halovina.com/products/movadb/docs/)
 
-### 📦 Installation (macOS)
+**MovaDB Community Edition** is a fast, lightweight, **100% local-first** native desktop database workspace built with **Rust + Tauri** — no heavy Electron runtime, no cloud credential lock-in, and free forever for individual daily development.
 
-Download the installer:
-- **macOS (x64 / Intel & Apple Silicon via Rosetta 2):** `MovaDB_2.2.0_x64_Installer.pkg` https://github.com/halovina/movadb/releases/download/v2.2.0/MovaDB_2.2.0_x64_Installer.pkg
-
-Run the installer to install or upgrade MovaDB in `/Applications/MovaDB.app`.
-
----
-
-### ✨ What's New in Community Edition
-
-#### 1. Result Grid Power-Ups
-- **Instant Selection Stats**: Select multiple cells or columns in the SQL result grid to instantly view live summary statistics (`Count`, `Sum`, `Avg`, `Min`, `Max`) directly in the result footer.
-- **Result Snapshot & Diff View**: Pin any query result as a baseline snapshot and compare subsequent runs side-by-side to validate query refactors or data changes.
-- **Lightweight Quick Chart (SVG)**: Visualize query results directly inside the result pane with fast, zero-bloat SVG charts.
-
-#### 2. Query Parameters Bar & Cursor-Aware Snippets
-- **Interactive Parameters Bar**: Automatically detects `:param` and `{{param}}` placeholders (safely ignoring string literals, SQL comments, and PostgreSQL `::type` casts) with remembered last-used values.
-- **Cursor-Aware Snippet Insertion**: Inserting saved bookmarks or SQL snippets now inserts cleanly at the current cursor position instead of overwriting the entire editor, plus custom snippet autocomplete.
-
-#### 3. Table Browser — Staged Edits Polish
-- **Inline Diff Tooltip (`old → new`)**: Hover over any staged cell to preview the original vs. modified value with a one-click **Revert Cell** action.
-- **Granular Row Revert**: Revert staged updates, deletions, or draft inserts per individual row without discarding your other pending edits.
-- **Spreadsheet Bulk Paste (`Cmd+V` / `Ctrl+V`)**: Paste multi-cell TSV/CSV ranges directly from Excel or Google Sheets into the Table Browser as staged edits.
-
-#### 4. Two-Way Foreign Key Navigation
-- **FK Quick Peek Drawer**: `Alt+Click` (or click the peek icon) on a foreign key cell to inspect the referenced record in a slide-over drawer without losing your current tab context.
-- **Reverse Foreign Keys (*Referenced By*)**: Discover which tables reference the current row/table directly from the inspector.
-
-#### 5. Visual ERD — Focus Mode & SVG Export
-- **Subgraph Focus Mode (`All | 1 Hop | 2 Hops`)**: Isolate directly related tables on large schemas (50–100+ tables) — auto-layout, Mermaid output, and exports all follow the active focus.
-- **Fit-to-Screen & Vector Export**: Added one-click **Fit-to-Screen** viewport reset and crisp **Export SVG** alongside PNG/JPG/PDF.
+- 🌐 **Product Page:** [halovina.com/products/movadb](https://halovina.com/products/movadb/)
+- 📖 **Documentation & Install Guide:** [halovina.com/products/movadb/docs](https://halovina.com/products/movadb/docs/)
+- 🎬 **Video Walkthrough:** [Watch Official Demo on YouTube](https://www.youtube.com/watch?v=DC4zKaBzKjM)
+- 💎 **Editions & Pricing:** [halovina.com/products/movadb/pricing](https://halovina.com/products/movadb/pricing/)
 
 ---
 
-### ⚡ Architecture & Performance Improvements
-- **Modular SQL Studio Refactor**: Refactored core Studio views (`SqlQueryTabView`, `TableTabView`, `ErdTabView`, `StudioWorkspace`, `NewViewTabView`, `NewForeignTableTabView`) into smaller, memory-efficient submodules for snappier tab switching and grid interactions.
-- **Native Runtime & Packaging Improvements**: Upgraded bundled runtime infrastructure to native compiled binaries (Rust & Go) with cleaner macOS `.pkg` and Windows `.msi` / `.exe` / `.msix` packaging.
+## ✨ What's New in v2.3.0
+
+MovaDB **v2.3.0** expands multi-engine database management and local analytics with full **Microsoft SQL Server (MSSQL)** and **DuckDB** support right out of the box in **Community Edition**:
+
+- **🗄️ SQL Server (MSSQL) Studio & Migration:** SSMS-style Object Explorer (Databases, Schemas, Tables, Views, Programmability: Stored Procedures, Functions, Triggers, Sequences, Synonyms, Types), T-SQL autocomplete & `GO` batch execution, Table Properties Inspector, inline CRUD, Backup/Restore & SQL script generator, plus `MSSQL → PostgreSQL / MySQL` migration (up to 5 tables).
+- **🦆 DuckDB Studio & Quick Open Analytics:** Connect to `.duckdb`/`.ddb` files, `:memory:` sessions, and lock-safe **Read-Only** mode. Open `.parquet`, `.csv`, `.tsv`, `.json`, and `.ndjson` files directly with **Quick Open**, inspect column stats with `SUMMARIZE`, decode nested types (`LIST`, `STRUCT`, `MAP`, `HUGEINT`), manage extensions via UI, `ATTACH`/`DETACH` external catalogs, run `EXPLAIN (FORMAT JSON)`, stream `OLTP ⇄ DuckDB` & Direct Parquet workflows, and connect DuckDB to external AI clients via **Kaca MCP Export (`kacasql`)**.
+
+See the full changelog on the [v2.3.0 Release Page](https://github.com/halovina/movadb/releases/tag/v2.3.0).
 
 ---
 
-### ✅ Included in Community Edition (Free Forever)
-- **SQL Studio**: PostgreSQL, MySQL/MariaDB, and SQLite browser, visual filter, staged inline edits, ERD viewer, query bookmarks, result diff & charts.
-- **Redis Insight**: Key browser, TTL manager, value editors (String, Hash, List, Set, ZSet, Stream, JSON), and CLI console.
-- **Cross-Engine Migrator**: Bidirectional MySQL ⇄ PostgreSQL and Redis ⇄ Valkey ⇄ Dragonfly migrations.
+## 📦 Download & Installation
 
-> Looking for **Kaca AI Agent**, **Production Safety Guard**, **DDL Linter**, **PostgreSQL Lock/Index Hunter**, **RLS Simulator**, **Redis Memory Analyzer**, or **Team / Enterprise** governance? Upgrade anytime in-app via **License Settings**.
+Official installers are served directly from [GitHub Releases](https://github.com/halovina/movadb/releases) with zero registration required.
+
+### System Requirements
+
+| Operating System | Minimum Version | Architecture |
+| :--- | :--- | :--- |
+| **macOS** | macOS 12 Monterey or newer | Intel (`x64`) & Apple Silicon (`M1–M4` via Rosetta 2) |
+| **Windows** | Windows 10 (64-bit) / Windows 11 | `x64` / `ARM64` *(see Releases for latest Windows build availability)* |
+
+### macOS Installation (v2.3.0)
+
+1. Download **`MovaDB.app.zip`** from the latest release:
+   - Direct download: [`MovaDB.app.zip` (v2.3.0)](https://github.com/halovina/movadb/releases/download/v2.3.0/MovaDB.app.zip)
+   - All releases & checksums: [github.com/halovina/movadb/releases](https://github.com/halovina/movadb/releases)
+2. Unzip `MovaDB.app.zip` and move **`MovaDB.app`** into your `/Applications` folder.
+3. Launch **MovaDB** from **Applications** or **Spotlight** (`⌘ + Space`).
+
+> **Note on macOS Gatekeeper:** Because MovaDB Community Edition is distributed directly outside the Mac App Store, macOS may show a security prompt on first launch:
+> 1. Click **Done** (do **not** click *Move to Trash*).
+> 2. Open **System Settings → Privacy & Security**.
+> 3. Under **Security**, click **Open Anyway** next to the MovaDB notice.
+> 4. Confirm with Touch ID or your Mac password. This is a one-time step.
+>
+> For detailed macOS & Windows (SmartScreen) instructions, see the [Official Installation Guide](https://halovina.com/products/movadb/docs/).
+
+---
+
+## 🛠️ Supported Database Engines
+
+Tested on **localhost**, **Docker**, and managed cloud services (**AWS RDS/Aurora**, **Google Cloud SQL**, **AlloyDB**, **ElastiCache/MemoryDB**, **Supabase**, **Neon**, **Upstash**, **Railway**, **DigitalOcean**, and self-hosted servers) over **SSH Tunneling** and **SSL/TLS**.
+
+| Engine | Supported Versions / Formats | Coverage in Community Edition |
+| :--- | :--- | :--- |
+| **PostgreSQL** | 10 – 17 | Full SQL Studio, Visual DDL, ERD, Schema Diff, `EXPLAIN`, Observability, Backup/Restore, Migrator, Kaca AI & MCP |
+| **MySQL / MariaDB** | MySQL 5.7.8+, 8.0, 8.4 LTS, 9.x · MariaDB 10.2.7+ – 11.x | Full SQL Studio, Visual DDL, Users/Grants, ERD, Schema Diff, `EXPLAIN`, Observability, Backup/Restore, Migrator, Kaca AI & MCP |
+| **SQLite** | SQLite 3 | Local file browser, SQL Editor, inline CRUD, Visual Table Designer, Import/Export, Migrator, Kaca AI & MCP |
+| **SQL Server (MSSQL)** | SQL Server | SSMS-style Object Explorer, T-SQL & `GO` batch execution, Table Properties, inline CRUD, Backup/Restore, `MSSQL → PG/MySQL` migration |
+| **DuckDB** | `.duckdb`, `.ddb`, `:memory:`, `.parquet`, `.csv`, `.tsv`, `.json`, `.ndjson` | Quick Open analytics, `SUMMARIZE`, nested types, Extensions Manager, `ATTACH`/`DETACH`, `EXPLAIN (FORMAT JSON)`, `OLTP ⇄ DuckDB`, Parquet workflows, Kaca MCP |
+| **Redis & Valkey** | Redis 6 / 7+ · Valkey 7 / 8+ | Key Browser & CRUD, TTL controls, CLI Workbench, Live Pub/Sub, Monitor Stream, RediSearch & RedisJSON, Export/Import, Migrator |
+| **Dragonfly & KeyDB** | Dragonfly · KeyDB | Full RESP Studio support, JSON document inspection, TTL management, and cross-engine migration |
+
+---
+
+## ✅ Included in Community Edition (Free Forever)
+
+All core tools for everyday individual database development, analytics, and migration:
+
+### 1. SQL Studio (PostgreSQL, MySQL/MariaDB, SQLite, SQL Server, DuckDB)
+- **Database Navigator & Schema Explorer:** Browse Tables, Views, Functions, Triggers, Indexes, Foreign Tables, and Roles/Users.
+- **SQL Query Editor:** Multi-tab editor with smart autocomplete, SQL formatting, bookmarks & cursor-aware snippet insertion, interactive **Parameters Bar** (`:param`, `{{param}}`), query history, open/save `.sql` files, manual `BEGIN` / `COMMIT` / `ROLLBACK` transaction control, and visual **`EXPLAIN` plan**.
+- **Result Grid Power-Ups:** Instant selection statistics (`Count`, `Sum`, `Avg`, `Min`, `Max`), **Result Snapshot & Diff View** to compare query refactors side-by-side, and lightweight **SVG Quick Charts**.
+- **Table Data Browser & Inline CRUD:** Virtualized grid with visual filter & sort, staged edits with inline diff tooltip (`old → new`) and per-row/per-cell revert, **Spreadsheet Bulk Paste** (`Cmd+V` / `Ctrl+V`), two-way **Foreign Key Navigation** (FK Quick Peek Drawer & *Referenced By*), Cell/JSON Inspector, and Import/Export (`CSV`, `JSON`, `SQL`).
+- **Visual Table Designer & Maintenance:** Create/Alter Table visually, Table Maintenance, and SQL Dump Backup & Restore.
+- **Visual ERD & Basic Schema Diff:** Interactive ER Diagram with **Subgraph Focus Mode** (`All | 1 Hop | 2 Hops`), Fit-to-Screen, Export (`SVG`, `PNG`, `JPG`, `PDF`, Mermaid), plus Basic Schema Diff with standard sync SQL generation.
+- **Basic Observability:** Live Dashboard Metrics, Session Manager (view & kill sessions), and Lock Manager.
+- **SQL Server (MSSQL) Studio:** SSMS-style Object Explorer (Databases, Schemas, Tables, Views, Stored Procedures, Functions, Triggers, Sequences, Synonyms, Types), T-SQL autocomplete, `GO` batch execution, Table Properties Inspector, and SQL script generator.
+- **DuckDB Studio & Quick Open Analytics:** Local `.duckdb`/`.ddb` & `:memory:` sessions, lock-safe Read-Only mode, zero-import **Quick Open** for `.parquet`/`.csv`/`.tsv`/`.json`/`.ndjson`, `SUMMARIZE` column statistics, nested type decoding (`LIST`/`STRUCT`/`MAP`/`HUGEINT`), native query cancel, **Interactive Extensions Manager** (`httpfs`, `parquet`, `json`, `spatial`, `iceberg`, `excel`, `postgres`, `sqlite`, `mysql`, `fts`, `vss`), **External Catalog `ATTACH`/`DETACH` Wizard**, and `EXPLAIN (FORMAT JSON)`.
+
+### 2. Redis / RESP Insight Studio (Redis, Valkey, Dragonfly, KeyDB)
+- Server Overview dashboard and visual **Key Browser & CRUD** (String, Hash, List, Set, Sorted Set, Stream, JSON) with granular TTL management.
+- Interactive **CLI Workbench**, **Live Pub/Sub**, **Monitor Stream**, **RediSearch & RedisJSON Inspector**, and **Export/Import Bundle**.
+
+### 3. Cross-Engine Database Migrator (Standard)
+- Guided **4-step wizard** (*Connect → Select → Preflight Check → Stream & Verify*) with automatic type mapping, sequence sync, and row-count verification.
+- **Relational SQL:** Bidirectional `MySQL ⇄ PostgreSQL ⇄ SQLite`.
+- **SQL Server Route:** `MSSQL → PostgreSQL / MySQL` (up to 5 tables without checkpoint).
+- **Analytical & Parquet Routes:** `OLTP ⇄ DuckDB` (powered by DuckDB Appender API) and **Direct Parquet Export / Parquet → OLTP Ingest** (up to 5 tables).
+- **In-Memory RESP:** `Redis ⇄ Valkey ⇄ Dragonfly ⇄ KeyDB` with TTL preservation and prefix remapping.
+
+### 4. Kaca AI Agent (Community)
+- **Kaca Chat Drawer** with the **DBA** persona (*DBA & fullstack backend advisor*) aware of your active schema and SQL editor context.
+- **Local Persistent AI Memory:** Remembers business rules, schema gotchas, query habits, and past findings locally across sessions.
+- **Cloud BYOK — Gemini:** Bring your own Google AI Studio (Gemini) API key.
+- **MCP Export (`kacasql`):** Export connections from your `Personal` workspace (**PostgreSQL, MySQL, SQLite, and DuckDB** in strict read-only mode with `DuckDbDialect` SQL guard) to external AI clients such as **Claude Desktop**, **Cursor**, **Windsurf**, and **Antigravity**.
+
+### 5. Workspace & Local-First Security
+- **100% Local-First Privacy:** Your connection strings, credentials, schemas, queries, and table contents stay strictly on your machine — never collected or transmitted by Halovina.
+- **Connectivity & Vault:** 1 Workspace (`Personal`), built-in **SSH Tunneling**, **SSL/TLS**, and credentials encrypted locally in the OS Vault (`AES-256-GCM`).
+
+---
+
+## 🔄 Community vs. Pro vs. Enterprise
+
+Start free with **Community Edition**, and upgrade anytime in-app via **License Settings** if you need production guardrails, advanced tuning, cloud analytics, or team governance.
+
+| Capability | Community (Free) | Pro | Enterprise |
+| :--- | :---: | :---: | :---: |
+| **SQL Studio** (PG, MySQL/MariaDB, SQLite, MSSQL, DuckDB) | ✅ | ✅ | ✅ |
+| **Redis / RESP Studio** (Redis, Valkey, Dragonfly, KeyDB) | ✅ | ✅ | ✅ |
+| **Standard Cross-Engine Migrator** (`MSSQL` / `DuckDB` / `Parquet` ≤ 5 tables) | ✅ | ✅ | ✅ |
+| **Kaca AI Drawer (`DBA` persona, Local Memory, BYOK Gemini, MCP `kacasql`)** | ✅ (`Personal`) | ✅ | ✅ (Multi-Workspace) |
+| **Production Safety Guard & Zero-Downtime DDL Linter** | — | ✅ | ✅ |
+| **Kaca AI Pro** (`Analyst` & `Business` personas, OpenAI/Anthropic BYOK, **Local LLM / Ollama**, 1-Click Diagnose) | — | ✅ | ✅ |
+| **Advanced Diagnostics** (PG Lock Tree & Unused Index Hunter, RLS Simulator, Slow Query Profiler & `EXPLAIN` Diff, Redis Memory & Valkey Readiness) | — | ✅ | ✅ |
+| **Data Productivity & Cloud** (Mock Data Seeder, Cross-Env Table Data Diff, Smart Production Subset Cloner, Cloud IAM Auth, **MotherDuck `md:`**) | — | ✅ | ✅ |
+| **Team Collaboration** (Multi-Workspace Branding, Encrypted Team Git Sync `.movadb`, Living Data Dictionary, Executive/DBA PDF Reports, MySQL Deadlock Parser) | — | — | ✅ |
+| **Security & Governance** (Org Policy/MDM, PII Masking Firewall, Tamper-Evident Audit Log & SIEM Export, Strict Air-Gapped Mode) | — | — | ✅ |
+| **Enterprise Migration Suite** (Unlimited tables > 5 with checkpoint/resume, Streaming PII Scrubber, Migration Sign-Off PDF) | — | — | ✅ |
+
+👉 View full tier details at [halovina.com/products/movadb/pricing](https://halovina.com/products/movadb/pricing/).
+
+---
+
+## 🤝 Support & Feedback
+
+- **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/halovina/movadb/issues)
+- **Installation & Troubleshooting:** [MovaDB Documentation](https://halovina.com/products/movadb/docs/)
+- **MCP Server Ecosystem:** [KacaSQL](https://halovina.com/products/kacasql/)
+
+## 📄 License
+
+This repository's contents are licensed under the [MIT License](./LICENSE).
