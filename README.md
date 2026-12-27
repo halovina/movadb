@@ -35,26 +35,25 @@ Official installers are served directly from [GitHub Releases](https://github.co
 
 | Operating System | Minimum Version | Architecture |
 | :--- | :--- | :--- |
-| **macOS** | macOS 12 Monterey or newer | Intel (`x64`) & Apple Silicon (`M1–M4` via Rosetta 2) |
+| **macOS** | macOS 12 Monterey or newer | Universal Binary — Apple Silicon (`arm64`, native) & Intel (`x86_64`) · *No Rosetta 2 required* |
 | **Windows** | Windows 10 (64-bit) / Windows 11 | `x64` / `ARM64` *(see Releases for latest Windows build availability)* |
 
 ### macOS Installation (v2.3.0)
 
-1. Download **`MovaDB.app.zip`** from the latest release:
-   - Direct download: [`Movdb` (v2.3.0)](https://github.com/halovina/movadb/releases/download/v2.3.0/MovaDB_2.3.0_universal_Installer.pkg)
-   - All releases & checksums: [github.com/halovina/movadb/releases](https://github.com/halovina/movadb/releases)
-2. Unzip `MovaDB.app.zip` and move **`MovaDB.app`** into your `/Applications` folder.
-3. Launch **MovaDB** from **Applications** or **Spotlight** (`⌘ + Space`).
+1. Download the Universal Installer (`.pkg`) from the latest release:
+   - Direct download: [`MovaDB_2.3.0_universal_Installer.pkg` (v2.3.0)](https://github.com/halovina/movadb/releases/download/v2.3.0/MovaDB_2.3.0_universal_Installer.pkg)
+   - All releases & `SHA256SUMS.txt`: [github.com/halovina/movadb/releases](https://github.com/halovina/movadb/releases)
+2. Double-click **`MovaDB_2.3.0_universal_Installer.pkg`** and follow the installer wizard (*Continue → Install*). MovaDB will be installed automatically to `/Applications/MovaDB.app`.
+3. Launch **MovaDB** from **Applications**, **Launchpad**, or **Spotlight** (`⌘ + Space`).
 
-> **Note on macOS Gatekeeper:** Because MovaDB Community Edition is distributed directly outside the Mac App Store, macOS may show a security prompt on first launch:
+> **Note on macOS Gatekeeper:** Because MovaDB Community Edition is distributed directly outside the Mac App Store, macOS may block the `.pkg` installer on first open:
 > 1. Click **Done** (do **not** click *Move to Trash*).
 > 2. Open **System Settings → Privacy & Security**.
-> 3. Under **Security**, click **Open Anyway** next to the MovaDB notice.
-> 4. Confirm with Touch ID or your Mac password. This is a one-time step.
+> 3. Under **Security**, click **Open Anyway** next to the MovaDB installer notice, then confirm with Touch ID or your Mac password.
+>
+> *(Alternatively, Control-click the `.pkg` file and choose **Open**.)*
 >
 > For detailed macOS & Windows (SmartScreen) instructions, see the [Official Installation Guide](https://halovina.com/products/movadb/docs/).
-
----
 
 ## 🛠️ Supported Database Engines
 
