@@ -41,7 +41,7 @@ Official installers are served directly from [GitHub Releases](https://github.co
 ### macOS Installation (v2.3.0)
 
 1. Download **`MovaDB.app.zip`** from the latest release:
-   - Direct download: [`MovaDB.app.zip` (v2.3.0)](https://github.com/halovina/movadb/releases/download/v2.3.0/MovaDB.app.zip)
+   - Direct download: [`Movdb` (v2.3.0)](https://github.com/halovina/movadb/releases/download/v2.3.0/MovaDB_2.3.0_universal_Installer.pkg)
    - All releases & checksums: [github.com/halovina/movadb/releases](https://github.com/halovina/movadb/releases)
 2. Unzip `MovaDB.app.zip` and move **`MovaDB.app`** into your `/Applications` folder.
 3. Launch **MovaDB** from **Applications** or **Spotlight** (`⌘ + Space`).
