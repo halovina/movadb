@@ -10,7 +10,7 @@
 **MovaDB Community Edition** is a fast, lightweight, **100% local-first** native desktop database workspace built with **Rust + Tauri** — no heavy Electron runtime, no cloud credential lock-in, and free forever for individual daily development.
 
 - 🌐 **Product Page:** [halovina.com/products/movadb](https://halovina.com/products/movadb/)
-- 📖 **Documentation & Install Guide:** [halovina.com/products/movadb/docs](https://halovina.com/products/movadb/docs/)
+- 📖 **Documentation:** [Local Docs (`./docs`)](./docs/README.md) · [Online Docs (halovina.com)](https://halovina.com/products/movadb/docs/)
 - 🎬 **Video Walkthrough:** [Watch Official Demo on YouTube](https://www.youtube.com/watch?v=DC4zKaBzKjM)
 - 💎 **Editions & Pricing:** [halovina.com/products/movadb/pricing](https://halovina.com/products/movadb/pricing/)
 
@@ -53,7 +53,27 @@ Official installers are served directly from [GitHub Releases](https://github.co
 >
 > *(Alternatively, Control-click the `.pkg` file and choose **Open**.)*
 >
-> For detailed macOS & Windows (SmartScreen) instructions, see the [Official Installation Guide](https://halovina.com/products/movadb/docs/).
+> For detailed macOS & Windows (SmartScreen) instructions, see the [Local Installation Guide](./docs/README.md#instalasi-macos) or the [Official Online Docs](https://halovina.com/products/movadb/docs/).
+
+---
+
+## 📖 Documentation
+
+Complete offline documentation mirrored from [halovina.com/products/movadb/docs](https://halovina.com/products/movadb/docs/) is available in the [`docs/`](./docs/) directory:
+
+| Guide | Topics Covered |
+| :--- | :--- |
+| **[Getting Started & PostgreSQL Guide](./docs/README.md)** | [Overview](./docs/README.md#ringkasan), [System Requirements](./docs/README.md#persyaratan), [macOS](./docs/README.md#instalasi-macos) & [Windows](./docs/README.md#instalasi-windows) Installation, [PostgreSQL 10–18 Driver](./docs/README.md#pg-driver), [Keyboard Shortcuts](./docs/README.md#shortcuts), and [FAQ](./docs/README.md#faq) |
+| **[MySQL & MariaDB Driver](./docs/mysql.md)** | Native MySQL 5.7.8+–9.x & MariaDB 10.2.7+–11.x studio, Users/Grants, Schema Diff, and InnoDB Deadlock Parser |
+| **[SQLite Driver](./docs/sqlite.md)** | Local `.db`/`.sqlite` file browser, PRAGMA status strip (`WAL`, `FK`), inline CRUD, and visual designer |
+| **[SQL Server (MSSQL) Driver](./docs/mssql.md)** | SSMS-style Object Explorer, T-SQL autocomplete, `GO` batch execution, Table Properties, and Backup/Restore |
+| **[DuckDB & MotherDuck Guide](./docs/duckdb.md)** | `.duckdb`/`.ddb` & `:memory:`, Read-Only mode, Quick Open (Parquet/CSV/JSON), `SUMMARIZE`, Extensions Manager, `ATTACH`/`DETACH`, and MotherDuck (`md:`) |
+| **[Redis / RESP Studio](./docs/redis.md)** | Redis, Valkey, Dragonfly & KeyDB auto-detection, Namespace Tree (`:`), CLI Workbench, Live Pub/Sub, RediSearch/JSON, and Memory Breakdown |
+| **[Cross-Engine Database Migrator](./docs/migrator.md)** | Guided 4-step migrations across SQL (`PG ⇄ MySQL ⇄ SQLite`, `MSSQL → PG/MySQL`), `OLTP ⇄ DuckDB` & Parquet, and `RESP ⇄ RESP` |
+| **[Kaca AI Agent & MCP Export](./docs/kaca-ai.md)** | DBA/Analyst/Business personas, Persistent AI Memory, Cloud BYOK & Local LLM (Ollama), 1-Click Diagnose, and Read-Only MCP (`kacasql`) |
+| **[Team & Enterprise Governance](./docs/enterprise.md)** | Multi-Workspace isolation, Team Git Sync (`.movadb`), Living Data Dictionary, Executive PDF Reports, Org Policy/MDM, PII Masking Firewall, Audit Logs, and Air-Gapped Mode |
+
+---
 
 ## 🛠️ Supported Database Engines
 
@@ -61,13 +81,13 @@ Tested on **localhost**, **Docker**, and managed cloud services (**AWS RDS/Auror
 
 | Engine | Supported Versions / Formats | Coverage in Community Edition |
 | :--- | :--- | :--- |
-| **PostgreSQL** | 10 – 17 | Full SQL Studio, Visual DDL, ERD, Schema Diff, `EXPLAIN`, Observability, Backup/Restore, Migrator, Kaca AI & MCP |
-| **MySQL / MariaDB** | MySQL 5.7.8+, 8.0, 8.4 LTS, 9.x · MariaDB 10.2.7+ – 11.x | Full SQL Studio, Visual DDL, Users/Grants, ERD, Schema Diff, `EXPLAIN`, Observability, Backup/Restore, Migrator, Kaca AI & MCP |
-| **SQLite** | SQLite 3 | Local file browser, SQL Editor, inline CRUD, Visual Table Designer, Import/Export, Migrator, Kaca AI & MCP |
-| **SQL Server (MSSQL)** | SQL Server | SSMS-style Object Explorer, T-SQL & `GO` batch execution, Table Properties, inline CRUD, Backup/Restore, `MSSQL → PG/MySQL` migration |
-| **DuckDB** | `.duckdb`, `.ddb`, `:memory:`, `.parquet`, `.csv`, `.tsv`, `.json`, `.ndjson` | Quick Open analytics, `SUMMARIZE`, nested types, Extensions Manager, `ATTACH`/`DETACH`, `EXPLAIN (FORMAT JSON)`, `OLTP ⇄ DuckDB`, Parquet workflows, Kaca MCP |
-| **Redis & Valkey** | Redis 6 / 7+ · Valkey 7 / 8+ | Key Browser & CRUD, TTL controls, CLI Workbench, Live Pub/Sub, Monitor Stream, RediSearch & RedisJSON, Export/Import, Migrator |
-| **Dragonfly & KeyDB** | Dragonfly · KeyDB | Full RESP Studio support, JSON document inspection, TTL management, and cross-engine migration |
+| **[PostgreSQL](./docs/README.md#pg-driver)** | 10 – 18 (recommended 12–18) | Full SQL Studio, Visual DDL, ERD, Schema Diff, `EXPLAIN`, Observability, Backup/Restore, Migrator, Kaca AI & MCP |
+| **[MySQL / MariaDB](./docs/mysql.md)** | MySQL 5.7.8+, 8.0, 8.4 LTS, 9.x · MariaDB 10.2.7+ – 11.x | Full SQL Studio, Visual DDL, Users/Grants, ERD, Schema Diff, `EXPLAIN`, Observability, Backup/Restore, Migrator, Kaca AI & MCP |
+| **[SQLite](./docs/sqlite.md)** | SQLite 3 | Local file browser, SQL Editor, inline CRUD, Visual Table Designer, Import/Export, Migrator, Kaca AI & MCP |
+| **[SQL Server (MSSQL)](./docs/mssql.md)** | SQL Server | SSMS-style Object Explorer, T-SQL & `GO` batch execution, Table Properties, inline CRUD, Backup/Restore, `MSSQL → PG/MySQL` migration |
+| **[DuckDB](./docs/duckdb.md)** | `.duckdb`, `.ddb`, `:memory:`, `.parquet`, `.csv`, `.tsv`, `.json`, `.ndjson` | Quick Open analytics, `SUMMARIZE`, nested types, Extensions Manager, `ATTACH`/`DETACH`, `EXPLAIN (FORMAT JSON)`, `OLTP ⇄ DuckDB`, Parquet workflows, Kaca MCP |
+| **[Redis & Valkey](./docs/redis.md)** | Redis 6 / 7+ · Valkey 7 / 8+ | Key Browser & CRUD, TTL controls, CLI Workbench, Live Pub/Sub, Monitor Stream, RediSearch & RedisJSON, Export/Import, Migrator |
+| **[Dragonfly & KeyDB](./docs/redis.md)** | Dragonfly · KeyDB | Full RESP Studio support, JSON document inspection, TTL management, and cross-engine migration |
 
 ---
 
@@ -131,10 +151,27 @@ Start free with **Community Edition**, and upgrade anytime in-app via **License 
 
 ---
 
+## ⌨️ Keyboard Shortcuts
+
+MovaDB is built for keyboard-first workflows on macOS (use <kbd>Ctrl</kbd> instead of <kbd>⌘</kbd> on Windows):
+
+| Shortcut | Action |
+| :--- | :--- |
+| <kbd>⌘K</kbd> | Open **Quick Open Command Palette** (jump to tables, views, queries, or actions) |
+| <kbd>⌘↵</kbd> | Run active SQL query in **SQL Query Editor** |
+| <kbd>⌘S</kbd> | Commit staged inline CRUD changes or save active SQL script |
+| <kbd>^⇧N</kbd> | Open **New Database Connection** modal |
+| <kbd>^⇧↵</kbd> | Open **Interactive ER Diagram** for the active database |
+| <kbd>F4</kbd> | Open **Table Properties** (Columns, Constraints, Indexes, RLS) |
+| <kbd>F2</kbd> / <kbd>F5</kbd> | Rename selected table (<kbd>F2</kbd>) / Refresh Navigator or Grid (<kbd>F5</kbd>) |
+
+---
+
 ## 🤝 Support & Feedback
 
 - **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/halovina/movadb/issues)
-- **Installation & Troubleshooting:** [MovaDB Documentation](https://halovina.com/products/movadb/docs/)
+- **Installation & Troubleshooting:** [Local Documentation (`./docs`)](./docs/README.md) · [Online Documentation](https://halovina.com/products/movadb/docs/)
+- **FAQ:** [Frequently Asked Questions](./docs/README.md#faq)
 - **MCP Server Ecosystem:** [KacaSQL](https://halovina.com/products/kacasql/)
 
 ## 📄 License
